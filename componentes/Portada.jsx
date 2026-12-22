@@ -6,7 +6,7 @@ import Luna from './Luna'
 
 // Los dos sentados en la loma, de espaldas, mirando la luna
 const Pareja = () => (
-  <svg className="loma" viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg className="loma" viewBox="0 0 800 230" aria-hidden="true">
     <defs>
       <linearGradient id="loma-a" x2="0" y2="1"><stop offset="0" stopColor="#3a26a0" /><stop offset=".5" stopColor="#1f1263" /><stop offset="1" stopColor="#1a0f52" /></linearGradient>
       <linearGradient id="loma-b" x2="0" y2="1"><stop offset="0" stopColor="#2b3fb4" /><stop offset="1" stopColor="#1c1560" /></linearGradient>
@@ -15,8 +15,8 @@ const Pareja = () => (
       <linearGradient id="pelo" x2="0" y2="1"><stop offset="0" stopColor="#2c1a66" /><stop offset="1" stopColor="#120a35" /></linearGradient>
       <linearGradient id="melena" x2=".3" y2="1"><stop offset="0" stopColor="#5a37b8" /><stop offset="1" stopColor="#2d1770" /></linearGradient>
     </defs>
-    <path d="M0 150C130 100 240 128 380 146S650 92 800 132V230H0z" fill="url(#loma-b)" opacity=".75" />
-    <path d="M0 200C180 176 270 134 400 134s230 40 400 62V230H0z" fill="url(#loma-a)" />
+    <path d="M-2600 150H0C130 100 240 128 380 146S650 92 800 132H3400V231H-2600z" fill="url(#loma-b)" opacity=".75" />
+    <path d="M-2600 200H0C180 176 270 134 400 134s230 40 400 62H3400V231H-2600z" fill="url(#loma-a)" />
     <g className="pareja">
       <path d="M352 142c-2-34 6-54 27-55 22 0 31 20 29 55z" fill="url(#el-saco)" />
       <path d="M371 78h16v14c-5 4-11 4-16 0z" fill="#8f6bc4" />

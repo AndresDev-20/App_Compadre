@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { viaje } from '@/historia'
 import { corazones, nota } from './efectos'
 import Aparece from './Aparece'
+import Familia from './Familia'
 import Luna from './Luna'
 
 const Degradados = () => (
@@ -59,16 +60,18 @@ const Tierra = () => (
     </svg>
 )
 
-const Alunizaje = () => (
-  <svg className="alunizaje" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 262C120 236 200 268 320 248S560 230 800 262V420H0z" fill="#7d69c9" />
-    <path d="M0 306C160 284 280 300 420 296S660 282 800 304V420H0z" fill="url(#suelo)" />
+const Alunizaje = ({ familia }) => (
+  <svg className="alunizaje" viewBox="0 0 800 420" aria-hidden="true">
+    <path d="M-2600 262H0C120 236 200 268 320 248S560 230 800 262H3400V421H-2600z" fill="#7d69c9" />
+    <path d="M-2600 306H0C160 284 280 300 420 296S660 282 800 304H3400V421H-2600z" fill="url(#suelo)" />
     <g><ellipse cx="270" cy="362" rx="46" ry="11" fill="#6a56b8" /><ellipse cx="272" cy="366" rx="40" ry="7" fill="#a999e2" /><ellipse cx="560" cy="386" rx="60" ry="13" fill="#5a47a8" /><ellipse cx="563" cy="391" rx="52" ry="8" fill="#9686d6" /><ellipse cx="420" cy="392" rx="24" ry="5" fill="#6a56b8" /><ellipse cx="150" cy="330" rx="34" ry="7" fill="#8a77cf" /><ellipse cx="680" cy="334" rx="40" ry="8" fill="#8a77cf" /></g>
     <ellipse cx="500" cy="322" rx="50" ry="8" fill="#4b3a96" opacity=".5" />
     <g transform="translate(500 250)"><g className="baja"><path d="M-22 56L-36 74M22 56L36 74" stroke="#2a1a7a" strokeWidth="5" strokeLinecap="round" /><Nave vacia /></g></g>
-    <g transform="translate(282 330)" className="bandera"><path d="M0 0V-96" stroke="#f4efff" strokeWidth="4" strokeLinecap="round" /><path className="bandera__tela" d="M2-96Q20-104 36-96T68-96V-54Q52-46 36-54T2-54z" fill="#5b34c9" /><text x="35" y="-68" textAnchor="middle">M y A</text></g>
+    <g transform={`translate(${familia ? 244 : 282} 330)`} className="bandera"><path d="M0 0V-96" stroke="#f4efff" strokeWidth="4" strokeLinecap="round" /><path className="bandera__tela" d="M2-96Q20-104 36-96T68-96V-54Q52-46 36-54T2-54z" fill="#5b34c9" /><text x="35" y="-68" textAnchor="middle">M y A</text></g>
+    {familia ? <g transform="translate(400 388) scale(1.5)"><Familia /></g> : <>
     <ellipse cx="398" cy="342" rx="48" ry="7" fill="#4b3a96" opacity=".45" />
     <g transform="translate(398 342) scale(1.150)"><g className="salto"><Astronauta x={-22} color="#4f7bff" /><Astronauta x={22} color="#9b5cff" espejo /><path className="latido" d="M0-82C-22-98-11-112 0-102 11-112 22-98 0-82" fill="#a06bff" /></g></g>
+    </>}
   </svg>
 )
 
@@ -78,6 +81,7 @@ const SIGUE = { despega: 'vuela', vuela: 'aluniza', aluniza: 'llegada' }
 const Viaje = () => {
   const [fase, setFase] = useState('espera') // espera | cuenta | despega | vuela | aluniza | llegada
   const [n, setN] = useState(0)
+  const [familia, setFamilia] = useState(false)
   const cerrar = useRef(null)
   const boton = useRef(null)
   const abierto = fase !== 'espera'
@@ -117,7 +121,12 @@ const Viaje = () => {
     }
   }, [abierto])
 
-  const arrancar = () => { setN(0); setFase('cuenta') }
+  const verFamilia = () => {
+    setFamilia(true)
+    ;[0, 2, 4, 7, 9].forEach((x, i) => setTimeout(() => nota(x), i * 150))
+    ;[300, 900, 1600].forEach((ms, i) => setTimeout(() => corazones(innerWidth * [0.5, 0.25, 0.75][i], innerHeight * 0.6, 60), ms))
+  }
+  const arrancar = () => { setN(0); setFamilia(false); setFase('cuenta') }
 
   return (
     <section className="tramo viaje">
@@ -136,7 +145,7 @@ const Viaje = () => {
           {fase !== 'llegada' ? (
             <>
               <Luna className="vuelo__luna" />
-              <svg className="vuelo__piso" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 110C160 60 260 100 400 90S660 60 800 104V200H0z" fill="#2b3fb4" /><path d="M0 150C200 126 300 128 400 128s220 4 400 26V200H0z" fill="#1f1263" /><rect x="350" y="122" width="100" height="12" rx="4" fill="#6f56e0" /></svg>
+              <svg className="vuelo__piso" viewBox="0 0 800 200" aria-hidden="true"><path d="M-2600 110H0C160 60 260 100 400 90S660 60 800 104H3400V201H-2600z" fill="#2b3fb4" /><path d="M-2600 150H0C200 126 300 128 400 128s220 4 400 26H3400V201H-2600z" fill="#1f1263" /><rect x="350" y="122" width="100" height="12" rx="4" fill="#6f56e0" /></svg>
               <div className="vuelo__humo">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ '--x': `${(i - 6.5) * 26}px`, '--s': 0.7 + (i % 4) * 0.35, animationDelay: `${(i % 5) * 0.12}s` }} />)}</div>
               <div className="vuelo__nave"><svg viewBox="-60 -95 120 245" aria-hidden="true"><Nave prendida={fase !== 'cuenta'} /></svg></div>
               {fase === 'cuenta' && <p className={`vuelo__cuenta ${n === 3 ? 'vuelo__cuenta--fin' : ''}`} key={n} aria-live="assertive">{viaje.cuenta[n]}</p>}
@@ -144,13 +153,16 @@ const Viaje = () => {
             </>
           ) : (
             <>
-              <div className="vuelo__final" aria-live="polite">
-                <h2>{viaje.llegada}</h2>
-                <p>{viaje.cierre}</p>
-                <button className="enlace" onClick={arrancar}>{viaje.otra}</button>
+              <div className={`vuelo__final ${familia ? 'vuelo__final--ya' : ''}`} aria-live="polite" key={familia ? 'familia' : 'luna'}>
+                <h2>{familia ? viaje.secreto.titulo : viaje.llegada}</h2>
+                {familia ? <p className="vuelo__frase">{viaje.secreto.texto}</p> : <><p>{viaje.cierre}</p><p className="vuelo__frase">{viaje.frase}</p></>}
+                {familia
+                  ? <button className="enlace" onClick={() => setFamilia(false)}>{viaje.secreto.volver}</button>
+                  : <button className="enlace" onClick={arrancar}>{viaje.otra}</button>}
               </div>
               <Tierra />
-              <Alunizaje />
+              <Alunizaje familia={familia} />
+              {!familia && <button className="secreto" onClick={verFamilia} aria-label="Un corazoncito escondido"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 10C-19-5-10-16 0-7 10-16 19-5 0 10" /></svg></button>}
             </>
           )}
           <button className="vuelo__cerrar" ref={cerrar} onClick={() => setFase('espera')} aria-label="Volver a la Tierra"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6L6 6M6-6L-6 6" /></svg></button>

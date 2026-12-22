@@ -187,5 +187,12 @@ export const viaje = {
   cuenta: ['3', '2', '1', '¡Agárrate, muchacha!'],
   llegada: 'Llegamos, vida mía',
   cierre: 'Desde aquí se ve todo el mundo, y yo te sigo mirando a ti. Te amo, amor de mi vida.',
+  frase: 'Estoy orgulloso de ti, y me alegra mucho haberte conocido.',
   otra: 'Volver a despegar',
+  // Sale al tocar el corazoncito escondido en un cráter de la luna
+  secreto: {
+    titulo: 'Y algún día…',
+    texto: 'Tú, yo y nuestros gemelos. La familia completa. 💜',
+    volver: 'Guardar el secreto',
+  },
 }
