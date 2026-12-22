@@ -334,12 +334,63 @@ h2 { font-size: clamp(2.5rem, 10.5vw, 4.4rem); }
 .bebe { animation: arrulla 2.4s ease-in-out infinite; }
 @keyframes arrulla { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 .alunizaje { position: absolute; left: 50%; bottom: 0; width: auto; height: var(--alto-luna); aspect-ratio: 800 / 420; transform: translateX(-50%); overflow: visible; }
-.tierra { position: absolute; left: 4%; top: 40svh; width: min(36vw, 190px); animation: flota 8s ease-in-out infinite; }
+.tierra { position: absolute; left: 4%; top: 43svh; z-index: 3; width: min(36vw, 190px); border-radius: 50%; animation: flota 8s ease-in-out infinite; }
+.tierra svg { display: block; width: 100%; border-radius: 50%; animation: brilla-tierra 2.6s ease-in-out infinite; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+.tierra:active svg { transform: scale(.9); }
+@keyframes brilla-tierra { 0%, 100% { box-shadow: 0 0 10px rgba(140, 170, 255, .25); } 50% { box-shadow: 0 0 38px rgba(170, 150, 255, .85); } }
+.fuegos { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 .baja { animation: baja 1.9s .3s cubic-bezier(.2, .7, .2, 1) backwards; }
 @keyframes baja { from { transform: translateY(-330px); } }
-.salto { animation: salto 2.4s 2.2s ease-in-out infinite; }
-@keyframes salto { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-24px); } }
-.latido { transform-origin: 0 -95px; animation: late 1.4s infinite; }
+/* La escena de la llegada: cada paso mueve a los dos */
+.vuelo__final { transition: opacity .7s; }
+.vuelo--fiesta .vuelo__final { opacity: .1; }
+.escena__dice { position: absolute; inset: max(5rem, 13svh) 1.4rem auto; z-index: 2; max-width: 26rem; margin: 0 auto; font: 400 clamp(1.5rem, 6.5vw, 2.1rem)/1.3 var(--f-mano); animation: entra .5s backwards; }
+.escena__saltar { position: absolute; left: 1.2rem; top: max(1.3rem, env(safe-area-inset-top)); z-index: 3; margin: 0; }
+.puerta { transform-origin: -10px 0; transition: transform .8s ease-in-out; }
+.rampa { transform-origin: 0 57px; transition: transform .7s .2s ease-out; }
+:is(.paso--aterriza) .rampa { transform: scaleY(0); }
+.alunizaje:not(.paso--aterriza) .puerta { transform: scaleX(.1); }
+.actor { transition: transform 1.1s ease-in-out, opacity .3s; }
+.gira { transition: transform .9s cubic-bezier(.4, 0, .3, 1); }
+:is(.paso--aterriza, .paso--abre) .actor { opacity: 0; }
+:is(.paso--aterriza, .paso--abre) .actor--el { transform: translate(496px, 307px) scale(.38); }
+:is(.paso--aterriza, .paso--abre) .actor--ella { transform: translate(504px, 307px) scale(.38); }
+.paso--baja .actor { transition: transform 2.3s cubic-bezier(.45, 0, .4, 1), opacity .3s; }
+.paso--baja .actor--el { transform: translate(412px, 358px); }
+:is(.paso--baja, .paso--corre, .paso--cae, .paso--llora) .actor--ella { transform: translate(458px, 358px); }
+.paso--corre .actor--el { transform: translate(362px, 360px); transition: transform 1.7s cubic-bezier(.4, 0, .9, .8); }
+:is(.paso--cae, .paso--llora, .paso--ayuda) .actor--el { transform: translate(362px, 364px); transition-duration: .3s; }
+.paso--ayuda .actor--ella { transform: translate(404px, 362px); }
+.paso--levanta .actor--el { transform: translate(360px, 362px); }
+.paso--levanta .actor--ella { transform: translate(408px, 362px); }
+:is(.paso--abraza, .paso--beso, .paso--fin) .actor--el { transform: translate(364px, 362px); }
+:is(.paso--abraza, .paso--beso, .paso--fin) .actor--ella { transform: translate(403px, 362px); }
+.paso--corre .actor--el .gira { transform: rotate(-9deg); }
+.paso--cae .actor--el .gira { animation: tropieza .9s cubic-bezier(.4, 0, .6, 1) both; }
+@keyframes tropieza { 0% { transform: rotate(-9deg); } 40% { transform: translateY(-34px) rotate(-62deg); } 70% { transform: translateY(-14px) rotate(-92deg); } 84% { transform: translateY(-24px) rotate(-86deg); } 100% { transform: translateY(-14px) rotate(-90deg); } }
+:is(.paso--llora, .paso--ayuda) .actor--el .gira { transform: translateY(-14px) rotate(-90deg); }
+:is(.paso--cae, .paso--llora, .paso--ayuda) .actor--el .sombra { opacity: 0; }
+:is(.paso--abraza, .paso--fin) .actor--el .gira { transform: rotate(1.5deg); }
+:is(.paso--abraza, .paso--fin) .actor--ella .gira { transform: rotate(-1.5deg); }
+.paso--beso .actor--el .gira { transform: rotate(3.5deg); }
+.paso--beso .actor--ella .gira { transform: rotate(-3.5deg); }
+:is(.paso--baja .actor, .paso--ayuda .actor--ella) .brinca { animation: camina .42s ease-in-out infinite; }
+.paso--corre .actor--el .brinca { animation: camina .28s ease-in-out infinite; --alto: -13px; }
+:is(.paso--baja .actor, .paso--ayuda .actor--ella) .pie { animation: paso .42s ease-in-out infinite; }
+.paso--corre .actor--el .pie { animation: paso .28s ease-in-out infinite; }
+:is(.paso--llora, .paso--ayuda) .actor--el .pie { animation: paso .3s ease-in-out infinite; }
+.pie--b { animation-direction: reverse !important; }
+.paso--llora .actor--el .brinca { animation: solloza .3s ease-in-out infinite; }
+.paso--fin .brinca { animation: solloza 2.6s ease-in-out infinite; }
+@keyframes camina { 50% { transform: translateY(var(--alto, -5px)); } }
+@keyframes paso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes solloza { 50% { transform: translateY(-1.6px); } }
+.lagrima { animation: lagrima-a .9s linear infinite; }
+.lagrima--b { animation-name: lagrima-b; }
+@keyframes lagrima-a { 45% { transform: translate(24px, -9px); } 100% { transform: translate(-6px, -24px); opacity: .2; } }
+@keyframes lagrima-b { 45% { transform: translate(18px, 9px); } 100% { transform: translate(-16px, 24px); opacity: .2; } }
+.polvo circle { animation: polvo .9s .3s ease-out both; }
+@keyframes polvo { from { opacity: 0; } 25% { opacity: .85; } to { opacity: 0; transform: translate(var(--x), var(--y)); } }
 .bandera text { font: 700 19px var(--f-titulo); fill: #fff; }
 .bandera__tela { animation: ondea 3s ease-in-out infinite; transform-origin: 0 -75px; }
 @keyframes ondea { 50% { transform: skewY(3deg) scaleX(.97); } }
@@ -352,6 +403,7 @@ h2 { font-size: clamp(2.5rem, 10.5vw, 4.4rem); }
 @media (min-width: 900px) {
   body { font-size: 1.15rem; }
   .tierra { left: 13%; top: 20svh; }
+  .vuelo { --alto-luna: min(70svh, 700px); }
   .poco__fijo { display: grid; grid-template-columns: auto 27rem; grid-template-rows: auto auto; justify-content: center; align-content: center; column-gap: 6rem; text-align: left; }
   .poco__luna { grid-row: 1 / 3; width: min(58svh, 460px); }
   .poco h2 { grid-column: 2; grid-row: 1; align-self: end; }

@@ -1,9 +1,11 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { viaje } from '@/historia'
-import { corazones, nota } from './efectos'
+import { corazones, nota, sinMovimiento } from './efectos'
 import Aparece from './Aparece'
+import Escena, { FIN, PASOS, Puerta } from './Escena'
 import Familia from './Familia'
+import Fuegos from './Fuegos'
 import Luna from './Luna'
 
 const Degradados = () => (
@@ -40,38 +42,23 @@ const Nave = ({ prendida, vacia }) => (
   </>
 )
 
-const Astronauta = ({ x, color, espejo }) => (
-  <g transform={`translate(${x} 0) scale(${espejo ? -1 : 1} 1)`}>
-    <rect x="-20" y="-40" width="10" height="25" rx="4" fill="#9785d6" />
-    <path d="M-10-18V0H-1V-11H1V0H10V-18z" fill="url(#traje)" />
-    <rect x="-12" y="-44" width="24" height="29" rx="9" fill="url(#traje)" />
-    <path d="M10-37L23-25" stroke="#ece4ff" strokeWidth="7" strokeLinecap="round" />
-    <circle cy="-56" r="16" fill="url(#traje)" />
-    <rect x="-7" y="-64" width="20" height="15" rx="7.500" fill="url(#vidrio)" />
-    <path d="M0-25c-8-5-4-10 0-6 4-4 8 1 0 6" fill={color} />
-  </g>
-)
-
 const Tierra = () => (
-    <svg className="tierra" viewBox="-62 -62 124 124" aria-hidden="true">
+    <svg viewBox="-62 -62 124 124" aria-hidden="true">
       <circle r="60" fill="#5f8dff" opacity=".16" /><circle r="46" fill="url(#tierra)" />
       <g clipPath="url(#tierra-c)" fill="#8f7bf0" opacity=".85"><path d="M-30-34c16-8 28 0 22 10s-8 8-4 16 12 10 8 22-14 14-16 2-12-12-16-26-6-18 6-24zM14-30c12-4 26 4 28 14s-10 12-16 8-18-18-12-22zM20 8c10-4 20 2 16 14s-14 14-18 6-6-16 2-20z" /></g>
       <path d="M-34-12Q-10-20 16-10M-20 24Q6 16 34 24" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".55" />
     </svg>
 )
 
-const Alunizaje = ({ familia }) => (
-  <svg className="alunizaje" viewBox="0 0 800 420" aria-hidden="true">
+const Alunizaje = ({ familia, paso }) => (
+  <svg className={`alunizaje paso--${paso}`} viewBox="0 0 800 420" aria-hidden="true">
     <path d="M-2600 262H0C120 236 200 268 320 248S560 230 800 262H3400V421H-2600z" fill="#7d69c9" />
     <path d="M-2600 306H0C160 284 280 300 420 296S660 282 800 304H3400V421H-2600z" fill="url(#suelo)" />
     <g><ellipse cx="270" cy="362" rx="46" ry="11" fill="#6a56b8" /><ellipse cx="272" cy="366" rx="40" ry="7" fill="#a999e2" /><ellipse cx="560" cy="386" rx="60" ry="13" fill="#5a47a8" /><ellipse cx="563" cy="391" rx="52" ry="8" fill="#9686d6" /><ellipse cx="420" cy="392" rx="24" ry="5" fill="#6a56b8" /><ellipse cx="150" cy="330" rx="34" ry="7" fill="#8a77cf" /><ellipse cx="680" cy="334" rx="40" ry="8" fill="#8a77cf" /></g>
     <ellipse cx="500" cy="322" rx="50" ry="8" fill="#4b3a96" opacity=".5" />
-    <g transform="translate(500 250)"><g className="baja"><path d="M-22 56L-36 74M22 56L36 74" stroke="#2a1a7a" strokeWidth="5" strokeLinecap="round" /><Nave vacia /></g></g>
-    <g transform={`translate(${familia ? 244 : 282} 330)`} className="bandera"><path d="M0 0V-96" stroke="#f4efff" strokeWidth="4" strokeLinecap="round" /><path className="bandera__tela" d="M2-96Q20-104 36-96T68-96V-54Q52-46 36-54T2-54z" fill="#5b34c9" /><text x="35" y="-68" textAnchor="middle">M y A</text></g>
-    {familia ? <g transform="translate(400 388) scale(1.5)"><Familia /></g> : <>
-    <ellipse cx="398" cy="342" rx="48" ry="7" fill="#4b3a96" opacity=".45" />
-    <g transform="translate(398 342) scale(1.150)"><g className="salto"><Astronauta x={-22} color="#4f7bff" /><Astronauta x={22} color="#9b5cff" espejo /><path className="latido" d="M0-82C-22-98-11-112 0-102 11-112 22-98 0-82" fill="#a06bff" /></g></g>
-    </>}
+    <g transform="translate(500 250)"><g className="baja"><path d="M-22 56L-36 74M22 56L36 74" stroke="#2a1a7a" strokeWidth="5" strokeLinecap="round" /><Nave vacia /><Puerta /></g></g>
+    <g transform="translate(246 330)" className="bandera"><path d="M0 0V-96" stroke="#f4efff" strokeWidth="4" strokeLinecap="round" /><path className="bandera__tela" d="M2-96Q20-104 36-96T68-96V-54Q52-46 36-54T2-54z" fill="#5b34c9" /><text x="35" y="-68" textAnchor="middle">M y A</text></g>
+    {familia ? <g transform="translate(400 388) scale(1.5)"><Familia /></g> : <Escena paso={paso} />}
   </svg>
 )
 
@@ -82,8 +69,12 @@ const Viaje = () => {
   const [fase, setFase] = useState('espera') // espera | cuenta | despega | vuela | aluniza | llegada
   const [n, setN] = useState(0)
   const [familia, setFamilia] = useState(false)
+  const [paso, setPaso] = useState(0) // en qué parte va la escena de la luna
+  const [fiesta, setFiesta] = useState(false)
+  const reloj = useRef(0)
   const cerrar = useRef(null)
   const boton = useRef(null)
+  const lanzar = useRef(null)
   const abierto = fase !== 'espera'
 
   useEffect(() => {
@@ -96,14 +87,29 @@ const Viaje = () => {
       const id = setTimeout(() => setFase(SIGUE[fase]), TIEMPOS[fase])
       return () => clearTimeout(id)
     }
-    if (fase === 'llegada') {
-      const ids = [700, 1200, 1700, 2500, 3400].map((ms, i) => setTimeout(() => {
-        nota([0, 2, 4, 7, 9][i])
-        corazones(innerWidth * [0.5, 0.2, 0.8, 0.35, 0.6][i], innerHeight * [0.6, 0.45, 0.4, 0.35, 0.5][i], 45)
-      }, ms))
-      return () => ids.forEach(clearTimeout)
-    }
   }, [fase, n])
+
+  const festejar = (x, y, siempre) => {
+    lanzar.current?.(x, y, siempre)
+    setFiesta(true)
+    clearTimeout(reloj.current)
+    reloj.current = setTimeout(() => setFiesta(false), 6600)
+  }
+  useEffect(() => () => clearTimeout(reloj.current), [])
+
+  useEffect(() => {
+    if (fase !== 'llegada' || paso === FIN) return
+    if (sinMovimiento()) { setPaso(FIN); return }
+    const [nombre, dura] = PASOS[paso]
+    const ids = [setTimeout(() => setPaso(paso + 1), dura)]
+    if (nombre === 'beso') {
+      ids.push(setTimeout(() => {
+        const r = document.querySelector('.alunizaje').getBoundingClientRect()
+        festejar(r.left + r.width * 0.48, r.top + r.height * 0.6, true)
+      }, 900))
+    }
+    return () => ids.forEach(clearTimeout)
+  }, [fase, paso])
 
   useEffect(() => {
     if (!abierto) return
@@ -126,7 +132,11 @@ const Viaje = () => {
     ;[0, 2, 4, 7, 9].forEach((x, i) => setTimeout(() => nota(x), i * 150))
     ;[300, 900, 1600].forEach((ms, i) => setTimeout(() => corazones(innerWidth * [0.5, 0.25, 0.75][i], innerHeight * 0.6, 60), ms))
   }
-  const arrancar = () => { setN(0); setFamilia(false); setFase('cuenta') }
+  const tocarTierra = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    festejar(r.left + r.width / 2, r.top + r.height / 2)
+  }
+  const arrancar = () => { setN(0); setFamilia(false); setPaso(0); setFiesta(false); setFase('cuenta') }
 
   return (
     <section className="tramo viaje">
@@ -140,7 +150,7 @@ const Viaje = () => {
       <svg className="viaje__nave" viewBox="-60 -95 120 180" aria-hidden="true"><Nave /></svg>
 
       {abierto && (
-        <div className={`vuelo vuelo--${fase}`} role="dialog" aria-modal="true" aria-label={viaje.titulo}>
+        <div className={`vuelo vuelo--${fase} ${fiesta ? 'vuelo--fiesta' : ''}`} role="dialog" aria-modal="true" aria-label={viaje.titulo}>
           <div className="vuelo__rayas">{Array.from({ length: 34 }, (_, i) => <i key={i} style={{ left: `${(i * 37.3) % 100}%`, animationDelay: `${-((i * 0.23) % 1)}s`, animationDuration: `${0.5 + (i % 5) * 0.13}s`, height: `${50 + (i % 4) * 34}px` }} />)}</div>
           {fase !== 'llegada' ? (
             <>
@@ -153,16 +163,19 @@ const Viaje = () => {
             </>
           ) : (
             <>
-              <div className={`vuelo__final ${familia ? 'vuelo__final--ya' : ''}`} aria-live="polite" key={familia ? 'familia' : 'luna'}>
+              {paso < FIN && viaje.escena[PASOS[paso][0]] && <p className="escena__dice" key={paso} aria-live="polite">{viaje.escena[PASOS[paso][0]]}</p>}
+              {paso < FIN - 1 && <button className="enlace escena__saltar" onClick={() => setPaso(FIN)}>{viaje.saltar}</button>}
+              {paso === FIN && <div className={`vuelo__final ${familia ? 'vuelo__final--ya' : ''}`} aria-live="polite" key={familia ? 'familia' : 'luna'}>
                 <h2>{familia ? viaje.secreto.titulo : viaje.llegada}</h2>
                 {familia ? <p className="vuelo__frase">{viaje.secreto.texto}</p> : <><p>{viaje.cierre}</p><p className="vuelo__frase">{viaje.frase}</p></>}
                 {familia
                   ? <button className="enlace" onClick={() => setFamilia(false)}>{viaje.secreto.volver}</button>
                   : <button className="enlace" onClick={arrancar}>{viaje.otra}</button>}
-              </div>
-              <Tierra />
-              <Alunizaje familia={familia} />
-              {!familia && <button className="secreto" onClick={verFamilia} aria-label="Un corazoncito escondido"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 10C-19-5-10-16 0-7 10-16 19-5 0 10" /></svg></button>}
+              </div>}
+              <Fuegos lanzar={lanzar} />
+              <button className="tierra" onClick={tocarTierra} aria-label={viaje.planeta}><Tierra /></button>
+              <Alunizaje familia={familia} paso={PASOS[paso][0]} />
+              {!familia && paso === FIN && <button className="secreto" onClick={verFamilia} aria-label="Un corazoncito escondido"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 10C-19-5-10-16 0-7 10-16 19-5 0 10" /></svg></button>}
             </>
           )}
           <button className="vuelo__cerrar" ref={cerrar} onClick={() => setFase('espera')} aria-label="Volver a la Tierra"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6L6 6M6-6L-6 6" /></svg></button>

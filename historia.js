@@ -123,6 +123,7 @@ export const canciones = [
   { titulo: 'Count on Me', artista: 'Bruno Mars', youtube: '6k8cpUkKK4c', nota: 'Conmigo siempre puedes contar 🤝💙' },
   { titulo: 'Como Estrellas', artista: 'La Young', youtube: '6Str5CQGvVY', nota: 'Tú y yo, brillando allá arriba ✨' },
   { titulo: 'Corazón Delator', artista: 'Soda Stereo', youtube: 'xQtQTDYSO8E', nota: 'El mío me delata cuando te veo 💓' },
+  { titulo: 'Siempre estoy pa’ ti', artista: 'Ed Maverick', youtube: '6164LC0rvXM', nota: 'Cuando me necesites, aquí estoy 💜' },
   { titulo: 'Vámonos a Marte', artista: 'Kevin Kaarl', youtube: 'DxUJPrSrTRk', nota: 'O a la luna, muchacha 🌙' },
   { titulo: 'Es que yo te quiero a ti', artista: 'Kevin Kaarl', youtube: '8sY9Cf4HNfY', nota: 'A ti y a nadie más 💘' },
   { titulo: 'San Lucas', artista: 'Kevin Kaarl', youtube: 'RCpg9ZEzFts', nota: 'Para escaparnos los dos 🌊' },
@@ -188,6 +189,19 @@ export const viaje = {
   llegada: 'Llegamos, vida mía',
   cierre: 'Desde aquí se ve todo el mundo, y yo te sigo mirando a ti. Te adoro, amor de mi vida.',
   frase: 'Estoy orgulloso de ti, y me alegra mucho haberte conocido.',
+  // Lo que se lee en cada parte de la escena, al llegar
+  escena: {
+    aterriza: 'Ya casi llegamos…',
+    baja: 'Dame la mano, muchacha. Bajemos juntos.',
+    corre: '¡Wiiii! ¡Estamos en la luna!',
+    cae: '¡Ay!',
+    llora: '¡Buaaaa! 😭',
+    ayuda: '¡Muchacho! Ya voy por ti.',
+    levanta: 'Ven, yo te ayudo.',
+    abraza: 'Con un abrazo tuyo se me pasa todo.',
+  },
+  saltar: 'Saltar',
+  planeta: 'Toca el planeta', // al tocarlo salen los fuegos artificiales
   otra: 'Volver a despegar',
   // Sale al tocar el corazoncito escondido en un cráter de la luna
   secreto: {

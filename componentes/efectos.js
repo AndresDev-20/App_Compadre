@@ -30,3 +30,25 @@ export const nota = (i) => {
     })
   } catch { /* sin sonido también funciona */ }
 }
+
+// El "pum" suave de los fuegos artificiales
+let ruido
+export const trueno = () => {
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)()
+    if (!ruido) {
+      ruido = audio.createBuffer(1, audio.sampleRate * 0.7, audio.sampleRate)
+      const d = ruido.getChannelData(0)
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3
+    }
+    const s = audio.createBufferSource()
+    const f = audio.createBiquadFilter()
+    const g = audio.createGain()
+    s.buffer = ruido
+    f.type = 'lowpass'
+    f.frequency.value = 420
+    g.gain.value = 0.22
+    s.connect(f).connect(g).connect(audio.destination)
+    s.start()
+  } catch { /* sin sonido también funciona */ }
+}
